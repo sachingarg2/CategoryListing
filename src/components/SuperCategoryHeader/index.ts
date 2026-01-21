@@ -1,0 +1,1 @@
+export { SuperCategoryHeader } from './SuperCategoryHeader';

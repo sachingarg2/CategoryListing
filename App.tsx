@@ -1,45 +1,36 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
+ * Category Listing App
+ * Grocery app with category navigation
  *
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { StatusBar, useColorScheme } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { HomeScreen, CategoryListingScreen } from './src/screens';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
+  // Simple state-based navigation between screens
+  // Could be replaced with React Navigation for more complex apps
+  const [currentScreen, setCurrentScreen] = useState<'home' | 'categories'>(
+    'home',
+  );
+
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      {currentScreen === 'home' ? (
+        <HomeScreen
+          onNavigateToCategories={() => setCurrentScreen('categories')}
+        />
+      ) : (
+        <CategoryListingScreen onBack={() => setCurrentScreen('home')} />
+      )}
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;

@@ -1,97 +1,140 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Grocery Category Listing App
 
-# Getting Started
+A React Native mobile application for browsing grocery products with multi-tier category navigation.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- 🏠 Welcome home screen
+- 🗂️ Three-tier category navigation (Super Categories → Categories → Subcategories)
+- 📱 Horizontal scrollable tabs and pills
+- 🔍 Product filtering by subcategories
+- 🎨 Modern, clean UI design
+- 📦 Product cards with pricing and quick add functionality
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Screenshots
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Home Screen
+The app opens with a welcoming home screen featuring a central navigation button to browse categories.
 
-```sh
-# Using npm
-npm start
+### Category Browsing
+- **Super Category Modal**: Grid view of all main categories (Fruits & Vegetables, Dairy & Eggs, etc.)
+- **Category Tabs**: Horizontal scrollable tabs for sub-categories
+- **Subcategory Pills**: Filter products by specific subcategories
+- **Product Grid**: Two-column responsive grid displaying products
 
-# OR using Yarn
-yarn start
+## Tech Stack
+
+- **React Native** 0.83.1
+- **TypeScript** for type safety
+- **Zustand** for state management
+- **React Hooks** (custom hooks for data management)
+
+## Project Structure
+
+```
+src/
+├── components/       # Reusable UI components
+│   ├── SuperCategoryHeader/
+│   ├── SuperCategoryModal/
+│   ├── CategoryTabs/
+│   ├── SubCategoryPills/
+│   ├── ProductCard/
+│   └── ProductGrid/
+├── screens/         # Screen components
+│   ├── HomeScreen/
+│   └── CategoryListingScreen/
+├── hooks/           # Custom hooks
+├── store/           # Zustand store
+├── types/           # TypeScript type definitions
+└── assets/          # JSON data files
 ```
 
-## Step 2: Build and run your app
+## Installation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. Clone the repository:
+```bash
+git clone <your-repo-url>
+cd CategoryListingApp
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Install iOS dependencies (macOS only):
+```bash
+cd ios && pod install && cd ..
+```
+
+## Running the App
 
 ### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
 ### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Start Metro Bundler
+```bash
+npm start
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Architecture Decisions
 
-## Step 3: Modify your app
+### State Management
+Using Zustand for its simplicity and minimal boilerplate compared to Redux. Perfect for this app's scope.
 
-Now that you have successfully run the app, let's make changes!
+### Data Structure
+The app handles complex nested JSON data with proper type definitions:
+- Super categories contain multiple categories
+- Categories contain subcategories
+- Products are filtered by subcategory selection
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Component Organization
+Each component lives in its own folder with:
+- Component file (`ComponentName.tsx`)
+- Styles file (`ComponentName-styles.ts`)
+- Index file for clean exports
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Custom Hooks
+- `useCategories`: Parses and manages super categories and categories
+- `useSubCategories`: Manages subcategory data
+- `useProducts`: Handles product filtering logic
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Key Features Implementation
 
-## Congratulations! :tada:
+### Dynamic Filtering
+Products filter by matching subcategory display names (not IDs) due to data structure inconsistencies in the source JSON.
 
-You've successfully run and modified your React Native App. :partying_face:
+### Navigation
+Simple state-based navigation between Home and Category screens using React useState.
 
-### Now what?
+### Horizontal Scrolling
+Implemented native horizontal scrolling for tabs and pills for better UX on mobile devices.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Development Notes
 
-# Troubleshooting
+- TypeScript strict mode enabled
+- ESLint and Prettier configured
+- Safe area handling using `react-native-safe-area-context`
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Future Enhancements
 
-# Learn More
+- Add to cart functionality
+- Product detail screens
+- Search implementation
+- Persistent state with AsyncStorage
+- Animations and transitions
 
-To learn more about React Native, take a look at the following resources:
+## License
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+MIT
+
+---
+
+**Note**: This is a demo application built to showcase React Native development skills.

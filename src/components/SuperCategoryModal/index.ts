@@ -1,0 +1,1 @@
+export { SuperCategoryModal } from './SuperCategoryModal';
